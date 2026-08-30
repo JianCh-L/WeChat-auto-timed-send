@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>卡点时钟（OCR 时钟源）</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #000; height: 100%; overflow: hidden; }
+  #wrap {
+    height: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-family: "Consolas", "Menlo", monospace; color: #00ff66;
+    user-select: none;
+  }
+  #clock { font-size: 18vh; font-weight: bold; letter-spacing: 0.02em; line-height: 1; }
+  #sub  { font-size: 4.5vh; color: #cccccc; margin-top: 2vh; }
+  #target { font-size: 3vh; color: #888888; margin-top: 1vh; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="clock">--:--:--.---</div>
+  <div id="sub">剩余 --:--.---</div>
+  <div id="target"></div>
+</div>
+<script>
+// 用法：浏览器打开本文件，可加查询参数指定目标时刻：
+//   countdown.html?target=2026-01-01T00:00:00&tz=%2B08:00
+// 显示的是本机系统时间。若本机时间未经 NTP 同步，建议优先用
+// python main.py clock --preview 的浮层（内部已用 NTP 校正）。
+const qs = new URLSearchParams(location.search);
+const target = qs.get('target') ? new Date(qs.get('target')).getTime() : null;
+const elClock = document.getElementById('clock');
+const elSub = document.getElementById('sub');
+const elTarget = document.getElementById('target');
+if (target) elTarget.textContent = '目标: ' + new Date(target).toLocaleString();
+
+function pad(n, w) { return String(n).padStart(w, '0'); }
+function tick() {
+  const now = Date.now();
+  const d = new Date(now);
+  elClock.textContent = pad(d.getHours(),2) + ':' + pad(d.getMinutes(),2) + ':'
+    + pad(d.getSeconds(),2) + '.' + pad(d.getMilliseconds(),3);
+  if (target) {
+    const rem = target - now;
+    if (rem >= 0) {
+      const s = Math.floor(rem / 1000), ms = rem % 1000;
+      elSub.textContent = '剩余 ' + pad(Math.floor(s / 60),2) + ':' + pad(s % 60,2)
+        + '.' + pad(ms, 3);
+    } else {
+      elSub.textContent = '已到点！';
+    }
+  }
+  requestAnimationFrame(tick);
+}
+tick();
+</script>
+</body>
+</html>

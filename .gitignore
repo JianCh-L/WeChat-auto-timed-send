@@ -1,0 +1,38 @@
+# ============ Python ============
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# ============ 虚拟环境 ============
+.venv/
+venv/
+env/
+.env
+
+# ============ 个人配置（含接收者信息，不共享） ============
+config.json
+
+# ============ 日志与调试（可能含聊天内容截图） ============
+*.log
+debug/
+ocr_result.txt
+ocr_tmp.png
+
+# ============ 临时文件 ============
+.tmp/
+.deps/
+_tmp*.png
+_*.png
+*_diag*.png
+
+# ============ 系统 / 编辑器 ============
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp

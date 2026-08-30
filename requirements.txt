@@ -1,0 +1,17 @@
+# 核心依赖（Python 3.14 已确认有 cp314 wheel）
+pillow>=10.0          # 截图（ImageGrab）
+numpy>=1.26           # 图像像素处理
+
+# Windows 内置 OCR（离线、支持中文）—— OCR 卡点/UI 校验的默认后端
+winrt-runtime>=3.0
+winrt-Windows.Foundation>=3.0
+winrt-Windows.Foundation.Collections>=3.0
+winrt-Windows.Globalization>=3.0
+winrt-Windows.Graphics.Imaging>=3.0
+winrt-Windows.Media.Ocr>=3.0
+winrt-Windows.Storage.Streams>=3.0
+
+# 可选：Tesseract 备用 OCR 后端
+#   1. 自行安装 Tesseract-OCR（含 chi_sim 语言包）
+#   2. pip install pytesseract
+#   3. config.json 里 ocr.backend 设为 "tesseract"，tesseract_exe 填路径

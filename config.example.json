@@ -1,0 +1,45 @@
+{
+  "message": {
+    "text": "新年快乐！",
+    "recipient": "文件传输助手",
+    "target_time": "00:00:00.000",
+    "mode": "timer",
+    "lead_ms": 0,
+    "auto_calibrate": false
+  },
+  "wechat": {
+    "search_timeout_s": 8,
+    "input_retries": 3
+  },
+  "timing": {
+    "ntp_servers": [
+      "ntp.aliyun.com",
+      "ntp.tencent.com",
+      "cn.pool.ntp.org",
+      "time.windows.com"
+    ],
+    "ntp_timeout_s": 3,
+    "local_link_ms": 80,
+    "delivery_margin_ms": 120,
+    "jitter_buffer_ms": 30,
+    "lead_override_ms": 0,
+    "paste_lead_extra_s": 5,
+    "clock_region": [
+      100,
+      100,
+      820,
+      320
+    ],
+    "clock_font_size": 96,
+    "clock_opacity": 255
+  },
+  "ocr": {
+    "backend": "auto",
+    "language": "zh-Hans",
+    "tesseract_exe": ""
+  },
+  "log": {
+    "level": "INFO",
+    "file": "cardpoint.log"
+  }
+}
